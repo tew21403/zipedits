@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>ZipEdits – Editare foto simplă, rapidă și accesibilă</title>
+    <meta name="description" content="Servicii de editare foto la prețuri mici. Retușuri și corecturi simple, livrate rapid de ZipEdits.">
+    <meta name="keywords" content="editare foto rapidă, corectare poze online, editare ieftină foto, freelancer editare foto, retus poze">
+    <meta name="author" content="ZipEdits">
+
+    <!-- Open Graph Meta Tags (pentru Social Media) -->
+    <meta property="og:title" content="ZipEdits – Editare foto simplă, rapidă și accesibilă">
+    <meta property="og:description" content="Servicii de editare foto la prețuri mici. Retușuri și corecturi simple, livrate rapid.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.zipedits.example.com">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:image:alt" content="Gradient de culori vii reprezentând editarea foto">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23ff6f61%22></circle><text y=%22.9em%22 x=%2250%%22 text-anchor=%22middle%22 font-size=%2265%22 fill=%22white%22 font-family=%22Arial%22>Z</text></svg>">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Schema (pentru SEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Zip",
+      "url": "https://www.zipedits.example.com",
+      "jobTitle": "Freelance Photo Editor",
+      "description": "Editez fotografii pentru a corecta culorile, luminozitatea și detaliile, oferind un serviciu simplu, rapid și accesibil.",
+       "sameAs": [
+        "https://www.instagram.com/zipedits"
+      ]
+    }
+    </script>
+
+    <!-- Stiluri CSS -->
+    <style>
+        :root {
+            --bg-color: #f8f9fa; /* Gri deschis */
+            --text-color: #343a40;
+            --primary-color: #007bff; /* Albastru pastel */
+            --accent-color: #ff6f61; /* Accent portocaliu */
+            --card-bg: #ffffff;
+            --footer-bg: #e9ecef;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* Reset și setări globale */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        /* Efect de fade-in la scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h1, h2, h3 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* 1. Secțiunea Hero */
+        #hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            max-width: 800px;
+            line-height: 1.2;
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 1.5rem 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: #ff5722;
+        }
+        
+        .cta-button.animated {
+             animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* 2. Secțiunea Before/After */
+        #before-after {
+            background-color: var(--card-bg);
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        
+        .sliders-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .image-comparison {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 500px;
+        }
+
+        .image-comparison .image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease;
+        }
+
+        .image-comparison .image.before {
+            opacity: 1; /* Imaginea "before" este vizibilă inițial */
+        }
+        
+        .image-comparison .image.after {
+            opacity: 0; /* Imaginea "after" este ascunsă inițial */
+        }
+        
+        .image-comparison.show-after .image.before {
+             opacity: 0;
+        }
+        
+        .image-comparison.show-after .image.after {
+            opacity: 1;
+        }
+
+        .comparison-buttons {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 8px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        .comparison-buttons button {
+            background-color: #eee;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .comparison-buttons button.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* 3. Secțiunea Pachete */
+        #packages {
+            padding-top: 5rem;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .package-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .package-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .package-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 1rem 0;
+        }
+        
+        .payment-info {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 1rem;
+            color: #6c757d;
+        }
+        
+        /* 4. Secțiunea Despre mine */
+        #about {
+            background-color: var(--card-bg);
+        }
+        
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* 5. Secțiunea Contact */
+        #contact {
+            text-align: center;
+        }
+        
+        .contact-info p {
+            font-size: 1.1rem;
+        }
+        
+        .contact-info span {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .contact-buttons {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .email-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .email-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .insta-btn {
+            background-color: #E1306C;
+            color: white;
+        }
+        
+        .insta-btn:hover {
+            background-color: #c11252;
+        }
+
+        /* 6. Footer */
+        footer {
+            background-color: var(--footer-bg);
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        .social-links a {
+            margin: 0 0.75rem;
+            text-decoration: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        footer p {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sliders-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2.8rem;
+            }
+            #hero p {
+                font-size: 1.1rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Secțiunea Principală (Hero) -->
+    <header id="hero" class="container">
+        <h1 class="fade-in">Editări foto simple, rapide și accesibile.</h1>
+        <p class="fade-in">Corectez culori, luminozitate și detalii pentru pozele tale — fără costuri mari.</p>
+        <a href="#contact" class="cta-button animated">Contactează-mă</a>
+    </header>
+
+    <main>
+        <!-- 2. Secțiunea Before/After -->
+        <section id="before-after">
+            <div class="container">
+                <h2 class="fade-in">Exemple Before / After</h2>
+                <div class="sliders-container fade-in">
+                    <!-- Exemplul 1 -->
+                    <div class="image-comparison">
+                        <img class="image before" src="src/2-after.png" alt="err">
+                        <img class="image after" src="src/2-before.png" alt="err">
+                        <div class="comparison-buttons">
+                            <button class="toggle-btn active" data-state="before">Before</button>
+                            <button class="toggle-btn" data-state="after">After</button>
+                        </div>
+                    </div>
+                    <!-- Exemplul 2 -->
+                    <div class="image-comparison">
+                        <img class="image before" src="src/1-before.png" alt="err">
+                        <img class="image after" src="src/1-after.png" alt="err">
+                        <div class="comparison-buttons">
+                            <button class="toggle-btn active" data-state="before">Before</button>
+                            <button class="toggle-btn" data-state="after">After</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Secțiunea Pachete -->
+        <section id="packages" class="container">
+            <h2 class="fade-in">Alege pachetul potrivit pentru tine</h2>
+            <div class="packages-grid fade-in">
+                <div class="package-card">
+                    <h3>Basic Fix</h3>
+                    <p>Ajustări rapide (luminozitate, contrast, crop).</p>
+                    <div class="price">5€ <span style="font-size: 1rem; font-weight: 400;">/ imagine</span></div>
+                </div>
+                <div class="package-card">
+                    <h3>Clean Edit</h3>
+                    <p>Retuș simplu, culori naturale.</p>
+                    <div class="price">10€ <span style="font-size: 1rem; font-weight: 400;">/ imagine</span></div>
+                </div>
+                <div class="package-card">
+                    <h3>Quick Edit</h3>
+                    <p>Ajustări și corecturi simple.</p>
+                    <div class="price">20€ <span style="font-size: 1rem; font-weight: 400;">/ imagine</span></div>
+                </div>
+            </div>
+            <p class="payment-info fade-in">Plata este simplă prin Revolut sau PayPal — jumătate în avans, jumătate după confirmarea rezultatului.</p>
+        </section>
+
+        <!-- 4. Secțiunea Despre Mine -->
+        <section id="about" class="container">
+            <div class="about-content fade-in">
+                <h2>Cine Sunt</h2>
+                <p>Sunt pasionat de editare și transform pozele obișnuite în versiuni mai clare și mai vii. Nu sunt editor profesionist, dar pun atenție în fiecare proiect.</p>
+            </div>
+        </section>
+
+        <!-- 5. Secțiunea Contact -->
+        <section id="contact" class="container">
+            <div class="contact-info fade-in">
+                <h2>Hai să lucrăm împreună</h2>
+                <p>Trimite-mi un mesaj și îți răspund rapid.</p>
+                <span>📧 Email: picselclip@gmail.com</span>
+
+                <div class="contact-buttons">
+                    <a href="mailto:zipedits@gmail.com" class="contact-button email-btn">Trimite email</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer>
+      
+        <p>© 2025 ZipEdits – editări foto simple, rapide și accesibile.</p>
+    </footer>
+
+    <!-- Script JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // -- Animație fade-in la scroll --
+            const fadeElems = document.querySelectorAll('.fade-in');
+            const observerOptions = {
+                root: null, rootMargin: '0px', threshold: 0.1
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            fadeElems.forEach(elem => observer.observe(elem));
+            
+            // -- Funcționalitate butoane Before/After --
+            const comparisonContainers = document.querySelectorAll('.image-comparison');
+            comparisonContainers.forEach(container => {
+                const buttons = container.querySelectorAll('.toggle-btn');
+                buttons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // Resetează butoanele din containerul curent
+                        container.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+                        // Activează butonul apăsat
+                        button.classList.add('active');
+                        // Schimbă clasa containerului
+                        if (button.dataset.state === 'after') {
+                            container.classList.add('show-after');
+                        } else {
+                            container.classList.remove('show-after');
+                        }
+                    });
+                });
+            });
+
+            // -- Eliminarea animației de pulsare a butonului CTA după primul scroll --
+            const ctaButton = document.querySelector('.cta-button');
+            const removePulse = () => {
+                if (window.scrollY > 50) {
+                    ctaButton.classList.remove('animated');
+                    window.removeEventListener('scroll', removePulse);
+                }
+            };
+            window.addEventListener('scroll', removePulse);
+        });
+    </script>
+</body>
+</html>
